@@ -20,7 +20,6 @@ class ConexionBD:
             self.conexion = oracledb.connect(user=usuario, password=clave, dsn=dsn)
             self.cursor = self.conexion.cursor()
         except oracledb.DatabaseError:
-            # Mensaje genérico: no se muestran datos internos de Oracle
             self.conexion = None
             self.cursor = None
             print("No se pudo conectar a la base de datos. Intenta nuevamente más tarde.")

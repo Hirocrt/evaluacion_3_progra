@@ -8,21 +8,21 @@ def pedir_texto(mensaje):
 
 
 def mostrar_menu_principal():
-    print("\n===== MENÚ PRINCIPAL =====")
+    print("--MENÚ PRINCIPAL--")
     print("1. Registrarse")
     print("2. Iniciar sesión")
     print("3. Salir")
 
 
 def mostrar_menu_consultas(usuario):
-    print("\n===== MENÚ DE CONSULTAS (usuario:", usuario.nombre_usuario + ") =====")
+    print("--MENÚ DE CONSULTAS (usuario:", usuario.nombre_usuario + ")--")
     print("1. Consultar un indicador")
     print("2. Ver mi historial")
     print("3. Cerrar sesión")
 
 
 def menu_registrarse():
-    print("\n--- REGISTRO DE USUARIO ---")
+    print(" --REGISTRO DE USUARIO-- ")
     nombre = pedir_texto("Nombre de usuario: ")
     contrasena = getpass("Contraseña: ")
     confirmacion = getpass("Repite la contraseña: ")
@@ -36,7 +36,7 @@ def menu_registrarse():
 
 
 def menu_iniciar_sesion():
-    print("\n--- INICIAR SESIÓN ---")
+    print(" --INICIAR SESIÓN-- ")
     for intento in range(1, 4):
         nombre = pedir_texto("Usuario: ")
         contrasena = getpass("Contraseña: ")
@@ -52,7 +52,6 @@ def menu_iniciar_sesion():
 
 
 def menu_consultar_indicador(usuario):
-    # Solo usuarios autenticados pueden consultar la API
     if usuario is None or usuario.nombre_usuario == "":
         print("Debes iniciar sesión para consultar indicadores.")
         return
@@ -85,7 +84,7 @@ def menu_ver_historial(usuario):
         print("Aún no tienes consultas guardadas.")
         return
 
-    print("\n--- TUS ÚLTIMAS CONSULTAS ---")
+    print("--ULTIMAS CONSULTAS-- ")
     for fila in filas:
         fecha_valor = indicador.formatear_fecha(fila[4])
         print(fila[1], "|", fila[3], fila[2], "| fecha del valor:", fecha_valor,

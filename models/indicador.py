@@ -101,11 +101,11 @@ class Indicador:
         return False
 
     def mostrar(self):
-        print("\n----- RESULTADO -----")
+        print(" RESULTADO ")
         print("Indicador :", self.nombre, "(" + self.codigo + ")")
         print("Valor     :", self.valor, self.unidad_medida)
         print("Fecha     :", self.formatear_fecha(self.fecha))
-        print("---------------------")
+        print("")
 
 
     def insertar(self, usuario_consulta):

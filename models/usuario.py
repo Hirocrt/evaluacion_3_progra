@@ -8,7 +8,7 @@ class Usuario:
     def __init__(self, nombre_usuario=""):
         self.nombre_usuario = nombre_usuario
 
-    def validar_datos(self, nombre_usuario, contrasena):
+    def validar(self, nombre_usuario, contrasena):
         if nombre_usuario.strip() == "" or contrasena.strip() == "":
             print("El usuario y la contraseña no pueden estar vacíos.")
             return False
@@ -60,7 +60,7 @@ class Usuario:
             c.conexion.close()
 
     def registrar_usuario(self, nombre_usuario, contrasena):
-        if not self.validar_datos(nombre_usuario, contrasena):
+        if not self.validar(nombre_usuario, contrasena):
             return False
 
         nombre_usuario = nombre_usuario.strip().lower()
@@ -109,7 +109,6 @@ class Usuario:
             c.cursor.execute(sql, {"nombre": nombre_usuario})
             fila = c.cursor.fetchone()
 
-            # Mismo mensaje si el usuario no existe o la clave es incorrecta
             if fila is None:
                 print("Usuario o contraseña incorrectos.")
                 return False
